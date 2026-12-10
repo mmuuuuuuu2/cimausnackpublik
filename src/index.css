@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { @apply bg-cream font-sans text-midnight antialiased; font-feature-settings: 'tnum' 1; min-height: 100dvh; }
+  h1, h2, h3, h4 { @apply font-semibold tracking-tight text-midnight; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a, button, summary, select, label[for], [role='button'], [role='tab'], input[type='checkbox'], input[type='radio'], input[type='file'], input[type='date'] { cursor: pointer; }
+  button:disabled, [aria-disabled='true'], input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #E8912D; outline-offset: 2px; border-radius: 6px; }
+  img { @apply max-w-full; }
+  dialog { @apply p-0 border-0 bg-transparent max-w-none max-h-none; }
+  dialog::backdrop { background: rgba(6, 20, 27, 0.5); }
+  ::selection { background: #FBE6C8; }
+}
+
+@layer components {
+  .input { @apply w-full min-h-[44px] rounded-ctl border border-cool bg-white px-3 py-2 text-[15px] text-midnight placeholder:text-steel/70 disabled:bg-paper disabled:text-steel; }
+  .input:hover:not(:disabled) { @apply border-steel; }
+  .input[aria-invalid='true'] { @apply border-bad; }
+  .label { @apply mb-1 block text-sm font-medium text-slate2; }
+  .card { @apply rounded-card border border-silver bg-white; }
+  /* Garis putus-putus meniru cincin putus-putus pada logo resmi. Dipakai hanya untuk label harga dan pemisah bagian. */
+  .stitch { border: 1.5px dashed #E8912D; }
+  .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .slide-in { animation: slide-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .pop-in { animation: pop-in 180ms ease-out both; }
+  @keyframes pop-in { from { transform: scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+@media print { .no-print { display: none !important; } }

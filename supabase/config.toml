@@ -1,0 +1,10 @@
+# Konfigurasi Supabase CLI (hanya dipakai bila Anda memakai `supabase` CLI).
+# Jika deploy lewat dashboard, file ini boleh diabaikan.
+project_id = "cimau-snack"
+
+[auth]
+enable_signup = false
+minimum_password_length = 6
+
+[functions.admin-login]
+verify_jwt = false
